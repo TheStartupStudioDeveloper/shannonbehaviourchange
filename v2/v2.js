@@ -120,19 +120,7 @@
   // #endregion
 
   // #region capabilities
-  // How we work: as each row reaches the middle of the screen it lights up yellow and its description opens.
-  const rows = $$('.cap-row');
-  if (reduce) rows.forEach(r => r.classList.add('on'));
-  else if (rows.length) {
-    // One row at a time: the one nearest the middle of the screen
-    const pick = () => {
-      const mid = innerHeight / 2; let best = null, bd = Infinity;
-      rows.forEach(r => { const b = r.getBoundingClientRect(), d = Math.abs(b.top + b.height / 2 - mid); if (d < bd) { bd = d; best = r; } });
-      rows.forEach(r => r.classList.toggle('on', r === best));
-    };
-    ScrollTrigger.create({ trigger: '.caps', start: 'top 70%', end: 'bottom 30%', onUpdate: pick, onEnter: pick, onEnterBack: pick,
-      onLeave: () => rows.forEach(r => r.classList.remove('on')), onLeaveBack: () => rows.forEach(r => r.classList.remove('on')) });
-  }
+  // How we work: hover only, handled in CSS (no script needed).
   // #endregion
 
   // #region count
