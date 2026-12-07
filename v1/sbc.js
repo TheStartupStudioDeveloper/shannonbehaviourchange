@@ -121,19 +121,27 @@
   // #endregion
 
   // #region mosaic
-  // Mosaic tiles. Optional hover loops only (Salient's portfolio grid supplies the layout).
-  // Optional data-video="loop.mp4" on a tile plays a muted loop on hover.
-  tiles.forEach(tile => {
-    const pic = $('.pic', tile);
-    if (tile.dataset.video && pic) {
-      const v = document.createElement('video');
-      v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
-      v.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s';
-      pic.append(v);
-      tile.addEventListener('pointerenter', () => { if (!v.src) v.src = tile.dataset.video; v.play().catch(() => {}); v.style.opacity = 1; });
-      tile.addEventListener('pointerleave', () => { v.style.opacity = 0; setTimeout(() => v.pause(), 500); });
-    }
-  });
+  // Moving tiles: a tile with data-loop="clip.mp4" plays a short muted loop over its image, GIF style.
+  // In WordPress the clip comes from a per-project "tile video" field; Salient's Portfolio element still
+  // renders the grid and featured image. The clip only loads when the tile is near the screen and
+  // pauses when it leaves. Reduced-motion users keep the still image.
+  const loops = $$('.tile[data-loop]');
+  if (loops.length && !reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => entries.forEach(({ target: tile, isIntersecting }) => {
+      let v = $('video', tile);
+      if (isIntersecting && !v) {
+        v = document.createElement('video');
+        Object.assign(v, { muted: true, loop: true, playsInline: true, autoplay: true, preload: 'auto' });
+        v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+        v.addEventListener('playing', () => v.classList.add('on'), { once: true });
+        v.src = tile.dataset.loop;
+        $('.pic', tile).append(v);
+      }
+      if (!v) return;
+      if (isIntersecting) v.play().catch(() => {}); else v.pause();
+    }), { rootMargin: '200px 0px' });
+    loops.forEach(t => io.observe(t));
+  }
   // #endregion
 
   // #region reveal
