@@ -142,7 +142,7 @@ a{color:inherit;text-decoration:none}
 .f-marq:hover .belt{animation-play-state:paused}
 .f-marq .g{display:inline-flex;align-items:center}
 .f-marq .w{color:#fff}.f-marq .y{color:var(--y)}
-.f-marq i{display:inline-block;width:.22em;height:.22em;border-radius:50%;background:currentColor;color:var(--y);margin:0 .6em}
+.f-marq .g>span{padding-right:.5em}
 @media(prefers-reduced-motion:reduce){.f-marq .belt{animation:none}}
 .f-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:max(36px,3.4vw)}
 .f-brand{display:flex;align-items:flex-end;gap:18px}
