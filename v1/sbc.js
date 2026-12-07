@@ -22,14 +22,14 @@
   // #endregion
 
   // #region transition
-  // Page transition: a yellow panel wipes up over the page, the next page wipes it away.
+  // Page transition: the page fades to yellow, the next page fades in from yellow.
   // (Salient 18 has a native Page Transition option; this is the custom version.)
   const wipe = $('.wipe');
   if (wipe) {
     if (root.classList.contains('wiping')) {
-      gsap.set(wipe, { scaleY: 1, transformOrigin: '50% 0%' });
+      gsap.set(wipe, { opacity: 1 });
       unwipe();
-      gsap.to(wipe, { scaleY: 0, duration: reduce ? 0 : 0.8, ease: 'power4.inOut', delay: 0.05 });
+      gsap.to(wipe, { opacity: 0, duration: reduce ? 0 : 0.6, ease: 'power2.out', delay: 0.05 });
     }
     document.addEventListener('click', e => {
       const a = e.target.closest('a[href]');
@@ -38,11 +38,11 @@
       if (url.origin !== location.origin || url.pathname === location.pathname || !/\.html?$|\/$/.test(url.pathname)) return;
       e.preventDefault();
       try { sessionStorage.setItem('sbc-wipe', '1'); } catch (_) {}
-      gsap.fromTo(wipe, { scaleY: 0, transformOrigin: '50% 100%' }, {
-        scaleY: 1, duration: reduce ? 0 : 0.6, ease: 'power4.inOut', onComplete: () => { location.href = url.href; }
+      gsap.fromTo(wipe, { opacity: 0 }, {
+        opacity: 1, duration: reduce ? 0 : 0.4, ease: 'power2.in', onComplete: () => { location.href = url.href; }
       });
     });
-    addEventListener('pageshow', e => { if (e.persisted) gsap.set(wipe, { scaleY: 0 }); });
+    addEventListener('pageshow', e => { if (e.persisted) gsap.set(wipe, { opacity: 0 }); });
   }
   // #endregion
 

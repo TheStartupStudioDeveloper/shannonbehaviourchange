@@ -160,8 +160,8 @@ html:not(.js) .hero .orelse{display:none}
 @media(max-width:700px){.pn b{font-size:18px}.trail{display:none}}
 
 /* Cursor, modal, page transition */
-.wipe{position:fixed;inset:0;z-index:80;background:var(--y);pointer-events:none;transform:scaleY(0);transform-origin:50% 100%}
-.wiping .wipe{transform:scaleY(1)}
+.wipe{position:fixed;inset:0;z-index:80;background:var(--y);pointer-events:none;opacity:0}
+.wiping .wipe{opacity:1}
 
 /* Mobile menu: a Menu button opens a full-screen yellow overlay */
 .menu-btn{display:none;position:relative;z-index:95;min-height:44px;padding:0 18px;border:2px solid currentColor;border-radius:22px;background:transparent;color:inherit;font:700 14px/1 var(--oswald);text-transform:uppercase;letter-spacing:.05em;cursor:pointer}
