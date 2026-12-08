@@ -189,7 +189,7 @@ a{color:inherit;text-decoration:none}
 @media(max-width:700px){.c-intro{grid-template-columns:1fr}}
 
 /* Case: stacked story */
-.stack{position:relative;background:var(--ink);color:#fff}
+.stack{position:relative;background:var(--tint);color:var(--ink)}
 .stack-bar{display:flex;gap:18px;align-items:center;padding:22px var(--m) 0;font:700 14px var(--oswald);text-transform:uppercase;letter-spacing:.05em}
 .stack-bar span{opacity:.4;transition:opacity .3s,color .3s}
 .stack-bar span.on{opacity:1;color:var(--y)}
@@ -215,8 +215,8 @@ a{color:inherit;text-decoration:none}
 @media(max-width:800px){.card{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}}
 
 /* Case: film */
-.film{background:var(--tint);padding:clamp(28px,4vw,72px) var(--m)}
-.film .frame{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:6px;background:#000}
+.film{background:var(--tint);padding:0}
+.film .frame{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:0;background:#000}
 .film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .film .play{position:absolute;left:50%;top:50%;width:max(84px,5.8vw);aspect-ratio:1;transform:translate(-50%,-50%);border:0;border-radius:50%;background:var(--y);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s}
 .film .play svg{width:36%;margin-left:6%}
