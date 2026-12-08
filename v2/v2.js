@@ -58,18 +58,25 @@
     $('.good', hero).style.visibility = 'visible';
     gsap.set(inn, { yPercent: 110 });
     if (reduce) {
+      $('h1', hero).classList.add('ready');
       gsap.set(out, { yPercent: -110 }); gsap.set(inn, { yPercent: 0 });
       gsap.set(hero, { backgroundColor: '#dae200', color: '#0b0b0b' });
       gsap.set($$('.reel, .shade', hero), { opacity: 0 });
       gsap.set(subA, { opacity: 0 }); gsap.set(subB, { opacity: 1 });
     } else {
-      const intro = gsap.from(first, { yPercent: 110, stagger: 0.04, duration: 1, ease: 'power4.out', delay: 0.15 });
-      const intro2 = gsap.from($('.else', hero), { yPercent: 110, duration: 1, ease: 'power4.out', delay: 0.5 });
+      // Letters start below their line, the headline is revealed, then they rise once the font has loaded.
+      const h1 = $('h1', hero);
+      gsap.set(first, { yPercent: 110 }); gsap.set($('.else', hero), { yPercent: 110 });
+      h1.classList.add('ready');
+      const intro = gsap.to(first, { yPercent: 0, stagger: 0.04, duration: 1, ease: 'power4.out', paused: true });
+      const intro2 = gsap.to($('.else', hero), { yPercent: 0, duration: 1, ease: 'power4.out', paused: true });
+      const go = () => { intro.delay(0.1).play(); intro2.delay(0.45).play(); };
+      Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 1500))]).then(go);
       gsap.timeline({
         scrollTrigger: {
           trigger: hero, start: 'top top', end: '+=140%', scrub: 0.8, pin: true,
           snap: { snapTo: [0, 1], duration: { min: 0.3, max: 0.8 }, delay: 0.15, ease: 'power2.inOut' },   // never rests half-changed
-          onUpdate: () => { if (intro.isActive()) intro.progress(1); if (intro2.isActive()) intro2.progress(1); }
+          onUpdate: self => { if (self.progress > 0.01) { intro.progress(1); intro2.progress(1); } }   // scrolling early finishes the rise
         }
       })
         .fromTo(out, { yPercent: 0, rotate: 0 }, { yPercent: -110, rotate: -6, stagger: 0.05, ease: 'power2.in', immediateRender: false })
