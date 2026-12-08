@@ -51,7 +51,6 @@
   //  1. full-screen yellow, the words arrive on beats: CHANGE, / OR / ELSE.
   //  2. the yellow contracts to its band and the first tiles extend down into the space
   //  3. logo, nav and captions arrive last.
-  // Then on scroll the band pins and OR ELSE. drops out for FOR GOOD.
   // Scrolling, a key or a tap during the intro fast-forwards it.
   const hh = $('.hero');
   const tiles = $$('.tile');
@@ -65,8 +64,12 @@
     else gsap.set(fg, { yPercent: 150 });
   }
 
+  // Scroll swap: the band pins and OR ELSE. drops out for FOR GOOD.
+  // Switched off for now, so the headline stays as CHANGE, OR ELSE. after the intro.
+  // Set to true to bring the swap back.
+  const SWAP_ON_SCROLL = false;
   const setupScroll = () => {
-    if (hh && !reduce) {
+    if (hh && !reduce && SWAP_ON_SCROLL) {
       const { comma, commaEl, fg, oe } = heroParts;
       gsap.timeline({ scrollTrigger: { trigger: hh, start: 'top top', end: '+=80%', scrub: 0.7, pin: hh.closest('.stage') || hh, anticipatePin: 1, snap: { snapTo: [0, 1], duration: { min: 0.3, max: 0.7 }, delay: 0.15, ease: 'power2.inOut' } } })
         .fromTo(oe, { yPercent: 0, rotate: 0 }, { yPercent: 150, rotate: 6, stagger: 0.03, duration: 0.5, ease: 'power2.in', immediateRender: false })
