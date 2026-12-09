@@ -127,7 +127,22 @@
   // #endregion
 
   // #region capabilities
-  // How we work: hover only, handled in CSS (no script needed).
+  // How we work: lights up the row under the mouse. CSS :hover does most of it, but browsers
+  // don't re-check hover while the page scrolls under a still mouse, so this tracks it on scroll too.
+  const capRows = $$('.cap-row');
+  if (capRows.length && fine) {
+    let mx = -1, my = -1, ticking = false;
+    const check = () => {
+      ticking = false;
+      const el = mx < 0 ? null : document.elementFromPoint(mx, my);
+      const row = el && el.closest('.cap-row');
+      capRows.forEach(r => r.classList.toggle('on', r === row));
+    };
+    const queue = () => { if (!ticking) { ticking = true; requestAnimationFrame(check); } };
+    addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; queue(); }, { passive: true });
+    addEventListener('scroll', queue, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => { mx = -1; queue(); });
+  }
   // #endregion
 
   // #region count
