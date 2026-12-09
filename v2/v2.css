@@ -209,7 +209,7 @@ a{color:inherit;text-decoration:none}
 .card .pic img,.card .pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* Sticky stacking (Salient 18 Sticky Content Section) */
 .stack-bar{position:sticky;top:0;z-index:5;background:var(--ink);padding-bottom:14px}
-.card{position:sticky;top:64px;min-height:min(78vh,760px);box-shadow:0 -12px 40px rgba(0,0,0,.35)}
+.card{position:sticky;top:64px;min-height:min(78vh,760px)}
 .card:nth-child(2){top:80px}.card:nth-child(3){top:96px}.card:nth-child(4){top:112px}.card:nth-child(5){top:128px}.card:nth-child(6){top:144px}
 .cards{gap:6vh;padding-bottom:10vh}
 @media(max-width:800px){.card{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}}
@@ -240,7 +240,7 @@ a{color:inherit;text-decoration:none}
 @media(max-width:700px){.hgal figure img{height:auto;width:82vw}}
 
 /* Case: prev / next */
-.pn-row{background:var(--tint);display:flex;justify-content:space-between;gap:24px;padding:clamp(36px,3.4vw,64px) var(--m);border-top:1px solid rgba(0,0,0,.08)}
+.pn-row{background:var(--tint);display:flex;justify-content:space-between;gap:24px;padding:clamp(36px,3.4vw,64px) var(--m)}
 .pn{display:flex;align-items:center;gap:16px;max-width:48%}
 .pn.next{flex-direction:row-reverse;text-align:right}
 .pn small{display:block;font:700 12px/1.2 var(--oswald);text-transform:uppercase;letter-spacing:.05em}
@@ -335,3 +335,8 @@ a{color:inherit;text-decoration:none}
 .stack figure.card:nth-child(4){top:calc(clamp(16px,4vh,40px) + 36px)}
 .stack figure.card:nth-child(5){top:calc(clamp(16px,4vh,40px) + 48px)}
 .stack figure.card:nth-child(6){top:calc(clamp(16px,4vh,40px) + 60px)}
+
+/* Cards finish just above previous/next */
+.stack .cards{padding-bottom:clamp(20px,2.4vw,40px)}
+/* Featured project under the home hero: hidden for now. Delete this line to bring it back. */
+.feature{display:none}
