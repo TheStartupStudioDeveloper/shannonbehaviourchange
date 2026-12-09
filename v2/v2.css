@@ -341,3 +341,6 @@ a{color:inherit;text-decoration:none}
 .stack .cards{padding-bottom:clamp(20px,2.4vw,40px)}
 /* Featured project under the home hero: hidden for now. Delete this line to bring it back. */
 .feature{display:none}
+
+/* Per case study colour (an ACF field in WordPress): Show of Strength light blue */
+.sos{--tint:#ccebf1}
