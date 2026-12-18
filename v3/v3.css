@@ -149,7 +149,7 @@ a{color:inherit;text-decoration:none}
 .f-marq .belt{display:inline-flex;width:max-content;animation:belt 36s linear infinite}
 .f-marq:hover .belt{animation-play-state:paused}
 .f-marq .g{display:inline-flex;align-items:center}
-.f-marq .w{color:#fff}.f-marq .y{color:var(--y)}
+.f-marq .w{color:#c4c3bf}.f-marq .y{color:#fff}   /* Change, in light grey; For good. in white */
 .f-marq .w{padding-right:.24em}.f-marq .y{padding-right:.5em}   /* a word space inside the phrase, a clear gap before the next one */
 @media(prefers-reduced-motion:reduce){.f-marq .belt{animation:none}}
 .f-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:max(36px,3.4vw)}
