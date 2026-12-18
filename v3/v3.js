@@ -114,7 +114,7 @@
   // #region equation
   // behaviour learning + emotional connection = inspired change.
   // 3A: a yellow row; the words of one three-line heading rise in order, as Salient's Split Line Heading does.
-  // 3B: a grid tile; the lines rise once when it scrolls into view.
+  // 3B: a static grid tile (CSS only, no animation).
   const eq = $('.eq');
   if (eq && !reduce) {
     const words = $$('.ln', eq).flatMap(l => {
@@ -122,10 +122,6 @@
       return $$('.wi', l);
     });
     gsap.from(words, { yPercent: 115, duration: 0.9, ease: 'power3.out', stagger: 0.14, scrollTrigger: { trigger: eq, start: 'top 60%' } });
-  }
-  const eqTile = $('.eq-tile');
-  if (eqTile && !reduce) {
-    gsap.from($$('.eq-l', eqTile).map(l => [...l.children]).flat(), { yPercent: (i, el) => el.classList.contains('op') ? 260 : 115, duration: 0.9, ease: 'power3.out', stagger: 0.18, scrollTrigger: { trigger: eqTile, start: 'top 60%' } });
   }
   // #endregion
 
