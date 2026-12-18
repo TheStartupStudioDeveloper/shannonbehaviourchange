@@ -389,7 +389,7 @@ a{color:inherit;text-decoration:none}
 .eq-tile .eq-l{overflow:visible}
 .eq-tile .sum{line-height:1.02}
 
-/* 3B: tile text, Everyday moments and the statement all use the standard heading size (.h2) */
-.v3b{--head:clamp(44px,7vw,120px)}
-.v3b .eom .h2,.v3b .statement p{font-size:var(--head)}
-.v3b .eq-in{font-size:min(14cqi,120px);padding:0 10cqi}
+/* One section heading size across both versions (same as .h2) */
+:root{--head:clamp(44px,7vw,120px)}
+.eom .h2,.statement p,.eq h2{font-size:var(--head)}
+.eq-in{font-size:min(14cqi,120px);padding:0 10cqi}   /* 3B tile: matches on desktop, a little larger on phones */
