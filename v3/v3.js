@@ -47,7 +47,7 @@
   // #endregion
 
   // #region hero
-  // Hype reel behind CHANGE (huge in 3A, headline size in 3B). The hero pins; the word lifts (and shrinks in 3A), its comma drops in,
+  // Hype reel behind CHANGE (headline size in 3A, huge in 3B). The hero pins; the word lifts (and shrinks in 3B), its comma drops in,
   // FOR GOOD. rises underneath, and the page scrubs from the reel to yellow.
   const hero = $('.hero');
   if (hero && $('.swap', hero)) {
@@ -64,7 +64,7 @@
       gsap.set(subA, { opacity: 0 }); gsap.set(subB, { opacity: 1 });
     } else {
       // Opening size: as wide as the page margins allow, capped so it never fills a short screen
-      // data-open="small" (3B) keeps CHANGE at its final size, so it only lifts
+      // data-open="small" (3A) keeps CHANGE at its final size, so it only lifts
       const big = () => hero.dataset.open === 'small' ? 1 : Math.min($('h1', hero).clientWidth / comma.offsetLeft, innerHeight * 0.62 / word.offsetHeight);
       const drop = () => $('.swap', hero).offsetHeight;   // sits on the second line until FOR GOOD. needs it
       gsap.set(inn, { yPercent: 110 });
