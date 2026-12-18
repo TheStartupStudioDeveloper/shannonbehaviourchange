@@ -1,6 +1,6 @@
 /* Shannon Behaviour Change: prototype version 3 (motion-led).
    VOICE: confident, cheeky, purpose-led. The site behaves like the work: it changes your mind.
-   IDEA: CHANGE, OR ELSE. becomes CHANGE FOR GOOD. over a hype reel; every section moves with intent
+   IDEA: CHANGE becomes CHANGE, FOR GOOD. over a hype reel; every section moves with intent
    PICTURE: the hype reel, then the work as moving film in a masonry grid
    COLOUR and TYPE: ink black, #dae200 yellow, white, warm grey; Anton display, Oswald labels, Montserrat body
    LAYOUT: full-bleed bands, 4-column Salient-style masonry, generous margins */
@@ -36,7 +36,7 @@ a{color:inherit;text-decoration:none}
 .hdr nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s cubic-bezier(.7,0,.2,1)}
 .hdr nav a:hover::after,.hdr nav a[aria-current]::after{transform:scaleX(1);transform-origin:left}
 
-/* Hero: hype reel, CHANGE, OR ELSE. morphs to CHANGE, FOR GOOD. on yellow */
+/* Hero: hype reel, one huge CHANGE settles into CHANGE, FOR GOOD. on yellow */
 .hero{position:relative;min-height:100vh;min-height:100svh;background:var(--ink);color:#fff;overflow:hidden;display:grid;grid-template-rows:1fr auto;padding:0 var(--m) 4vh}
 .hero .reel,.hero .shade{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .hero .reel{opacity:.6}
@@ -49,7 +49,8 @@ a{color:inherit;text-decoration:none}
 .hero .first,.hero .swap{display:block;overflow:hidden;height:.96em;padding-top:.02em}
 .hero .swap{position:relative}
 .hero .swap>span{position:absolute;left:0;top:.02em;white-space:nowrap}
-.hero .good{visibility:hidden}
+.js .hero .good{visibility:hidden}
+.hero .first{width:max-content}.hero .first .wd i{will-change:auto}
 .hero-foot{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:3vh;flex-wrap:wrap}
 .subs{display:grid;font-size:clamp(16px,1.35vw,21px);line-height:1.4;max-width:48ch}
 .subs>p{grid-area:1/1;margin:0}
@@ -344,3 +345,36 @@ a{color:inherit;text-decoration:none}
 
 /* Per case study colour (an ACF field in WordPress): Show of Strength light blue */
 .sos{--tint:#ccebf1}
+
+/* ---- Round 1 client feedback (Dec 2026) ---- */
+/* Longer work heading gets the wider column */
+.work-head{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+.work-head .h2{max-width:9.5em;text-wrap:balance}
+@media(max-width:700px){.work-head{grid-template-columns:1fr}}
+
+/* The power of everyday moments: founder quote straight after the grid */
+.eom{background:var(--grey)}
+.eom .h2{font-size:clamp(52px,9vw,172px);max-width:8.6em;text-wrap:balance}
+.eom figure{margin:clamp(32px,5vw,96px) 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;align-items:start}
+.eom blockquote{margin:0;grid-column:2;grid-row:1}
+.eom blockquote p{margin:0;font:500 clamp(22px,2.5vw,46px)/1.32 var(--mont);letter-spacing:-.01em;text-indent:-.45em;text-wrap:pretty}
+.eom figcaption{grid-column:1;grid-row:1;border-top:3px solid var(--ink);padding-top:16px;max-width:260px;font-size:16px}
+.eom figcaption b{display:block;font:400 clamp(22px,1.9vw,34px)/1.1 var(--anton);text-transform:uppercase;margin-bottom:4px}
+@media(max-width:700px){.eom figure{grid-template-columns:1fr}.eom blockquote,.eom figcaption{grid-column:1;grid-row:auto}.eom blockquote{order:-1}.eom blockquote p{text-indent:0}}
+
+/* The equation, set out like a sum. Shared by the 3A band and the 3B tile */
+.eq-l{position:relative;display:block;padding-left:.62em;overflow:hidden;padding-top:.05em;padding-bottom:.05em}
+.eq-l .op{position:absolute;left:0}
+.eq-l>span{display:inline-block}
+.eq-l .t{display:block}
+/* 3A: full-width band, pinned while the sum adds up */
+.eq{background:var(--y);color:var(--ink);min-height:100vh;min-height:100svh;display:grid;align-content:center;padding:clamp(56px,6vw,110px) var(--m)}
+.motion .eq{background:var(--ink);color:#fff}
+.eq h2{margin:0;font:400 min(9.2vw,21vh)/1 var(--anton);text-transform:uppercase}
+@media(max-width:700px){.eq h2{font-size:min(16.5vw,12vh)}}
+/* 3B: a fixed 2x2 grid tile that isn't a link (Salient: Custom Content Grid Item, size Wide & Tall) */
+.eq-tile{background:var(--y);color:var(--ink);container-type:inline-size;cursor:default}
+.eq-tile::after{display:none}
+.eq-in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 6cqi;font:400 16.4cqi/.96 var(--anton);text-transform:uppercase}
+.eq-in .eq-l{padding-top:.03em;padding-bottom:.03em}
+.eq-in .t{max-width:5.2em}

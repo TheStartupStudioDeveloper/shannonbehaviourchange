@@ -47,47 +47,81 @@
   // #endregion
 
   // #region hero
-  // Hype reel behind CHANGE, OR ELSE. The hero pins; OR ELSE. falls away letter by letter,
-  // FOR GOOD. rises, and the page scrubs from the reel to yellow.
+  // Hype reel behind one huge CHANGE. The hero pins; the word shrinks and lifts, its comma drops in,
+  // FOR GOOD. rises underneath, and the page scrubs from the reel to yellow.
   const hero = $('.hero');
   if (hero && $('.swap', hero)) {
-    const first = split($('.first', hero));
-    const out = split($('.else', hero));
+    const word = $('.first', hero);
+    const letters = split(word);
+    const comma = letters.pop();
     const inn = split($('.good', hero));
     const [subA, subB] = $$('.subs > p', hero);
     $('.good', hero).style.visibility = 'visible';
-    gsap.set(inn, { yPercent: 110 });
     if (reduce) {
       $('h1', hero).classList.add('ready');
-      gsap.set(out, { yPercent: -110 }); gsap.set(inn, { yPercent: 0 });
       gsap.set(hero, { backgroundColor: '#dae200', color: '#0b0b0b' });
       gsap.set($$('.reel, .shade', hero), { opacity: 0 });
       gsap.set(subA, { opacity: 0 }); gsap.set(subB, { opacity: 1 });
     } else {
-      // Letters start below their line, the headline is revealed, then they rise once the font has loaded.
-      const h1 = $('h1', hero);
-      gsap.set(first, { yPercent: 110 }); gsap.set($('.else', hero), { yPercent: 110 });
-      h1.classList.add('ready');
-      const intro = gsap.to(first, { yPercent: 0, stagger: 0.04, duration: 1, ease: 'power4.out', paused: true });
-      const intro2 = gsap.to($('.else', hero), { yPercent: 0, duration: 1, ease: 'power4.out', paused: true });
-      const go = () => { intro.delay(0.1).play(); intro2.delay(0.45).play(); };
-      Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 1500))]).then(go);
+      // Opening size: as wide as the page margins allow, capped so it never fills a short screen
+      const big = () => Math.min($('h1', hero).clientWidth / comma.offsetLeft, innerHeight * 0.62 / word.offsetHeight);
+      const drop = () => $('.swap', hero).offsetHeight;   // sits on the second line until FOR GOOD. needs it
+      gsap.set(inn, { yPercent: 110 });
+      gsap.set(comma, { opacity: 0 });
+      gsap.set(letters, { yPercent: 110 });
+      const intro = gsap.to(letters, { yPercent: 0, stagger: 0.05, duration: 1.1, ease: 'power4.out', paused: true });
       gsap.timeline({
         scrollTrigger: {
-          trigger: hero, start: 'top top', end: '+=140%', scrub: 0.8, pin: true,
+          trigger: hero, start: 'top top', end: '+=140%', scrub: 0.8, pin: true, invalidateOnRefresh: true,
           snap: { snapTo: [0, 1], duration: { min: 0.3, max: 0.8 }, delay: 0.15, ease: 'power2.inOut' },   // never rests half-changed
-          onUpdate: self => { if (self.progress > 0.01) { intro.progress(1); intro2.progress(1); } }   // scrolling early finishes the rise
+          onUpdate: self => { if (self.progress > 0.01) intro.progress(1); }   // scrolling early finishes the rise
         }
       })
-        .fromTo(out, { yPercent: 0, rotate: 0 }, { yPercent: -110, rotate: -6, stagger: 0.05, ease: 'power2.in', immediateRender: false })
-        .fromTo(inn, { yPercent: 110 }, { yPercent: 0, stagger: 0.05, ease: 'power2.out', immediateRender: false }, '-=0.1')
-        .to(hero, { backgroundColor: '#dae200', color: '#0b0b0b', ease: 'none' }, 0)
-        .to($$('.reel, .shade', hero), { opacity: 0, ease: 'none' }, 0)
-        .to(subA, { opacity: 0, y: -12 }, 0.2)
-        .fromTo(subB, { opacity: 0, y: 12 }, { opacity: 1, y: 0 }, '>-0.1')
+        .fromTo(word, { scale: big, y: drop, transformOrigin: '0% 100%' }, { scale: 1, y: 0, duration: 0.7, ease: 'power2.inOut' }, 0)
+        .fromTo(comma, { opacity: 0, yPercent: -60 }, { opacity: 1, yPercent: 0, duration: 0.15, ease: 'power2.in', immediateRender: false }, 0.62)
+        .fromTo(inn, { yPercent: 110 }, { yPercent: 0, stagger: 0.04, duration: 0.45, ease: 'power2.out', immediateRender: false }, 0.6)
+        .to(hero, { backgroundColor: '#dae200', color: '#0b0b0b', duration: 0.8, ease: 'none' }, 0)
+        .to($$('.reel, .shade', hero), { opacity: 0, duration: 0.8, ease: 'none' }, 0)
+        .to(subA, { opacity: 0, y: -12, duration: 0.3 }, 0.1)
+        .fromTo(subB, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3 }, 0.8)
         .to($('.scroll-cue', hero), { opacity: 0, ease: 'none', duration: 0.2 }, 0);
+      // Revealed once the font has loaded, so the opening size is measured correctly
+      Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 1500))]).then(() => {
+        ScrollTrigger.refresh();
+        $('h1', hero).classList.add('ready');
+        intro.delay(0.1).play();
+      });
     }
   }
+  // #endregion
+
+  // #region equation
+  // behaviour learning + emotional connection = inspired change.
+  // 3A: its own pinned band; the sum adds up as you scroll and the answer turns the screen yellow.
+  // 3B: a grid tile; the lines rise once when it scrolls into view.
+  const eq = $('.eq');
+  if (eq && !reduce) {
+    const rise = (i, el) => el.classList.contains('op') ? 260 : 115;   // + and = are one line tall, so they travel further to hide on phones
+    const rows = $$('.eq-l', eq).map(l => [...l.children]);
+    gsap.from(rows[0], { yPercent: 115, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: eq, start: 'top 45%' } });
+    gsap.timeline({ scrollTrigger: { trigger: eq, start: 'top top', end: '+=130%', scrub: 0.6, pin: true } })
+      .from(rows[1], { yPercent: rise, duration: 0.3, ease: 'power2.out' }, 0.05)
+      .from(rows[2], { yPercent: rise, duration: 0.3, ease: 'power2.out' }, 0.45)
+      .to(eq, { backgroundColor: '#dae200', color: '#0b0b0b', duration: 0.25, ease: 'none' }, 0.5)
+      .to({}, { duration: 0.2 });   // a beat to read it before the page moves on
+  }
+  const eqTile = $('.eq-tile');
+  if (eqTile && !reduce) {
+    gsap.from($$('.eq-l', eqTile).map(l => [...l.children]).flat(), { yPercent: (i, el) => el.classList.contains('op') ? 260 : 115, duration: 0.9, ease: 'power3.out', stagger: 0.18, scrollTrigger: { trigger: eqTile, start: 'top 60%' } });
+  }
+  // #endregion
+
+  // #region options
+  // Prototype only: case study pages send people back to whichever option (3A or 3B) they came from.
+  try {
+    if (root.querySelector('body.home')) sessionStorage.setItem('sbc-v3-home', /3b\.html$/.test(location.pathname) ? '3b.html' : 'index.html');
+    else if (sessionStorage.getItem('sbc-v3-home') === '3b.html') $$('a[href^="index.html"]').forEach(a => a.setAttribute('href', a.getAttribute('href').replace('index.html', '3b.html')));
+  } catch (_) {}
   // #endregion
 
   // #region feature
