@@ -113,15 +113,29 @@
 
   // #region equation
   // behaviour learning + emotional connection = inspired change.
-  // 3A: a yellow row; the words of one three-line heading rise in order, as Salient's Split Line Heading does.
+  // 3A: words ink in as you scroll (as the statement block in V2), then the answer gets its yellow underline.
   // 3B: a static grid tile (CSS only, no animation).
-  const eq = $('.eq');
+  const eq = $('.eq h2');
   if (eq && !reduce) {
-    const words = $$('.ln', eq).flatMap(l => {
-      l.innerHTML = l.textContent.trim().split(/\s+/).map(w => '<span class="wm"><span class="wi">' + w + '</span></span>').join(' ');
-      return $$('.wi', l);
+    const words = [], ul = $('.ul', eq);
+    const wrap = node => [...node.childNodes].forEach(n => {
+      if (n.nodeType !== 3) return wrap(n);
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(t => {
+        if (!t.trim()) { frag.append(t); return; }
+        const s = document.createElement('span'); s.className = 'w'; s.textContent = t; frag.append(s); words.push(s);
+      });
+      n.replaceWith(frag);
     });
-    gsap.from(words, { yPercent: 115, duration: 0.9, ease: 'power3.out', stagger: 0.14, scrollTrigger: { trigger: eq, start: 'top 60%' } });
+    wrap(eq);
+    ScrollTrigger.create({
+      trigger: eq, start: 'top 88%', end: 'center 58%',
+      onUpdate: self => {
+        const n = Math.round(self.progress * words.length);
+        words.forEach((w, i) => w.classList.toggle('lit', i < n));
+        ul.classList.toggle('lit', n === words.length);
+      }
+    });
   }
   // #endregion
 
