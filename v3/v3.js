@@ -96,6 +96,21 @@
   }
   // #endregion
 
+  // #region reel
+  // Showreel on phones: muted + playsinline lets it autoplay. If the phone still blocks it (iPhone Low Power Mode),
+  // the poster shows and the reel starts on the first touch. It pauses once the hero is off screen to save battery.
+  const reel = $('.hero .reel');
+  if (reel && !reduce) {
+    reel.muted = true;
+    const tryPlay = () => reel.play().catch(() => {});
+    let seen = true;
+    tryPlay();
+    ['touchend', 'click', 'keydown'].forEach(ev => addEventListener(ev, () => { if (seen && reel.paused) tryPlay(); }, { passive: true }));
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && seen) tryPlay(); });
+    new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; seen ? tryPlay() : reel.pause(); }).observe(hero);
+  }
+  // #endregion
+
   // #region equation
   // behaviour learning + emotional connection = inspired change.
   // 3A: a yellow row; the words of one three-line heading rise in order, as Salient's Split Line Heading does.
