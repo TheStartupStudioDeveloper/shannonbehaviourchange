@@ -356,7 +356,7 @@ a{color:inherit;text-decoration:none}
 
 /* The power of everyday moments: founder quote straight after the grid */
 .eom{background:var(--grey)}
-.eom .h2{font-size:clamp(52px,9vw,172px);max-width:8.6em;text-wrap:balance}
+.eom .h2{font-size:clamp(52px,9vw,172px);max-width:10.5em;text-wrap:balance}
 .eom figure{margin:clamp(32px,5vw,96px) 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;align-items:start}
 .eom blockquote{margin:0;grid-column:2;grid-row:1}
 .eom blockquote p{margin:0;font:400 var(--lead)/1.4 var(--mont);letter-spacing:0;max-width:52ch;text-indent:-.45em;text-wrap:pretty}
