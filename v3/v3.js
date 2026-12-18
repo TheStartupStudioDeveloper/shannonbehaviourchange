@@ -47,7 +47,7 @@
   // #endregion
 
   // #region hero
-  // Hype reel behind one huge CHANGE. The hero pins; the word shrinks and lifts, its comma drops in,
+  // Hype reel behind CHANGE (huge in 3A, headline size in 3B). The hero pins; the word lifts (and shrinks in 3A), its comma drops in,
   // FOR GOOD. rises underneath, and the page scrubs from the reel to yellow.
   const hero = $('.hero');
   if (hero && $('.swap', hero)) {
@@ -64,7 +64,8 @@
       gsap.set(subA, { opacity: 0 }); gsap.set(subB, { opacity: 1 });
     } else {
       // Opening size: as wide as the page margins allow, capped so it never fills a short screen
-      const big = () => Math.min($('h1', hero).clientWidth / comma.offsetLeft, innerHeight * 0.62 / word.offsetHeight);
+      // data-open="small" (3B) keeps CHANGE at its final size, so it only lifts
+      const big = () => hero.dataset.open === 'small' ? 1 : Math.min($('h1', hero).clientWidth / comma.offsetLeft, innerHeight * 0.62 / word.offsetHeight);
       const drop = () => $('.swap', hero).offsetHeight;   // sits on the second line until FOR GOOD. needs it
       gsap.set(inn, { yPercent: 110 });
       gsap.set(comma, { opacity: 0 });
@@ -97,18 +98,15 @@
 
   // #region equation
   // behaviour learning + emotional connection = inspired change.
-  // 3A: its own pinned band; the sum adds up as you scroll and the answer turns the screen yellow.
+  // 3A: a yellow row; the words of one three-line heading rise in order, as Salient's Split Line Heading does.
   // 3B: a grid tile; the lines rise once when it scrolls into view.
   const eq = $('.eq');
   if (eq && !reduce) {
-    const rise = (i, el) => el.classList.contains('op') ? 260 : 115;   // + and = are one line tall, so they travel further to hide on phones
-    const rows = $$('.eq-l', eq).map(l => [...l.children]);
-    gsap.from(rows[0], { yPercent: 115, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: eq, start: 'top 45%' } });
-    gsap.timeline({ scrollTrigger: { trigger: eq, start: 'top top', end: '+=130%', scrub: 0.6, pin: true } })
-      .from(rows[1], { yPercent: rise, duration: 0.3, ease: 'power2.out' }, 0.05)
-      .from(rows[2], { yPercent: rise, duration: 0.3, ease: 'power2.out' }, 0.45)
-      .to(eq, { backgroundColor: '#dae200', color: '#0b0b0b', duration: 0.25, ease: 'none' }, 0.5)
-      .to({}, { duration: 0.2 });   // a beat to read it before the page moves on
+    const words = $$('.ln', eq).flatMap(l => {
+      l.innerHTML = l.textContent.trim().split(/\s+/).map(w => '<span class="wm"><span class="wi">' + w + '</span></span>').join(' ');
+      return $$('.wi', l);
+    });
+    gsap.from(words, { yPercent: 115, duration: 0.9, ease: 'power3.out', stagger: 0.14, scrollTrigger: { trigger: eq, start: 'top 60%' } });
   }
   const eqTile = $('.eq-tile');
   if (eqTile && !reduce) {
