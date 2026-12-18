@@ -246,7 +246,7 @@
   // #region reveal
   // Headings rise word by word as they enter, like Salient's Split Line Heading element.
   $$('[data-reveal]').forEach(el => {
-    el.innerHTML = el.textContent.trim().split(/\s+/).map(w => '<span class="wm"><span class="wi">' + w + '</span></span>').join(' ');
+    el.innerHTML = el.textContent.trim().split(/\s+/).map(w => '<span class="wm"><span class="wi">' + w.replace('EOM’s', 'EOM<span class="lc">’s</span>') + '</span></span>').join(' ');   // keeps the s in EOM’s lowercase
     if (reduce) return;
     gsap.from($$('.wi', el), { yPercent: 110, duration: 0.9, ease: 'power3.out', stagger: 0.06, scrollTrigger: { trigger: el, start: 'top 88%' } });
   });

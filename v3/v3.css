@@ -393,3 +393,6 @@ a{color:inherit;text-decoration:none}
 :root{--head:clamp(44px,7vw,120px)}
 .eom .h2,.statement p,.eq h2{font-size:var(--head)}
 .eq-in{font-size:min(14cqi,120px);padding:0 10cqi}   /* 3B tile: matches on desktop, a little larger on phones */
+
+/* EOM’s: the s stays lowercase inside all-caps headings */
+.lc{text-transform:none}
