@@ -379,3 +379,6 @@ a{color:inherit;text-decoration:none}
 .eq-in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 6cqi;font:400 16.4cqi/.96 var(--anton);text-transform:uppercase}
 .eq-in .eq-l{padding-top:.03em;padding-bottom:.03em}
 .eq-in .t{max-width:5.2em}
+
+/* 3B tile: the answer line in white */
+.eq-tile .sum{color:#fff}
