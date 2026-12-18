@@ -47,7 +47,7 @@
   // #endregion
 
   // #region hero
-  // Hype reel behind CHANGE (headline size in 3A, huge in 3B). The hero pins; the word lifts (and shrinks in 3B), its comma drops in,
+  // Hype reel behind CHANGE (headline size in 3A, huge in 3B). The hero pins; the word lifts (and shrinks in 3B), its comma rises in,
   // FOR GOOD. rises underneath, and the page scrubs from the reel to yellow.
   const hero = $('.hero');
   if (hero && $('.swap', hero)) {
@@ -68,7 +68,7 @@
       const big = () => hero.dataset.open === 'small' ? 1 : Math.min($('h1', hero).clientWidth / comma.offsetLeft, innerHeight * 0.62 / word.offsetHeight);
       const drop = () => $('.swap', hero).offsetHeight;   // sits on the second line until FOR GOOD. needs it
       gsap.set(inn, { yPercent: 110 });
-      gsap.set(comma, { opacity: 0 });
+      gsap.set(comma, { yPercent: 110 });   // waits below the line, hidden by the word's mask
       gsap.set(letters, { yPercent: 110 });
       const intro = gsap.to(letters, { yPercent: 0, stagger: 0.05, duration: 1.1, ease: 'power4.out', paused: true });
       gsap.timeline({
@@ -79,7 +79,7 @@
         }
       })
         .fromTo(word, { scale: big, y: drop, transformOrigin: '0% 100%' }, { scale: 1, y: 0, duration: 0.7, ease: 'power2.inOut' }, 0)
-        .fromTo(comma, { opacity: 0, yPercent: -60 }, { opacity: 1, yPercent: 0, duration: 0.15, ease: 'power2.in', immediateRender: false }, 0.62)
+        .fromTo(comma, { yPercent: 110 }, { yPercent: 0, duration: 0.35, ease: 'power2.out', immediateRender: false }, 0.55)
         .fromTo(inn, { yPercent: 110 }, { yPercent: 0, stagger: 0.04, duration: 0.45, ease: 'power2.out', immediateRender: false }, 0.6)
         .to(hero, { backgroundColor: '#dae200', color: '#0b0b0b', duration: 0.8, ease: 'none' }, 0)
         .to($$('.reel, .shade', hero), { opacity: 0, duration: 0.8, ease: 'none' }, 0)
