@@ -370,7 +370,7 @@ a{color:inherit;text-decoration:none}
 .eq-l>span{display:inline-block}
 .eq-l .t{display:block}
 /* 3A: a plain row holding one three-line heading (Salient: Row + Split Line Heading with Scroll Opacity Reveal) */
-.eq{background:var(--grey);color:var(--ink);padding:clamp(72px,10vw,190px) var(--m)}
+.eq{background:var(--white);color:var(--ink);padding:clamp(72px,10vw,190px) var(--m)}
 .eq h2{margin:0;font:400 clamp(44px,8.6vw,166px)/1.02 var(--anton);text-transform:uppercase}
 .eq .ln{display:block}
 /* 3B: a fixed 2x2 grid tile that isn't a link (Salient: Custom Content Grid Item, size Wide & Tall) */
@@ -386,7 +386,5 @@ a{color:inherit;text-decoration:none}
 .no-motion .eq .w,html:not(.motion) .eq .w,.eq .w.lit{color:var(--ink)}
 .motion .eq .ul{background-size:0 .16em;transition:background-size .7s cubic-bezier(.7,0,.2,1) .1s}
 .motion .eq .ul.lit{background-size:100% .16em}
-/* 3A: the quote goes white so the grey equation row reads as its own section */
-.eom:has(+ .eq){background:var(--white)}
 .eq-tile .eq-l{overflow:visible}
 .eq-tile .sum{line-height:1.02}
